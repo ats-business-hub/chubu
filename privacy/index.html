@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CYP76HH2PG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CYP76HH2PG');
+  document.addEventListener('click', function (event) {
+    var node = event.target;
+    while (node && node.tagName !== 'A') node = node.parentNode;
+    if (!node) return;
+    var rel = (node.getAttribute('rel') || '').toLowerCase().split(/\s+/);
+    if (rel.indexOf('sponsored') === -1) return;
+    var href = node.href || '';
+    var domain = '';
+    try { domain = new URL(href, window.location.href).hostname; } catch (e) {}
+    var from = '';
+    try {
+      var stored = new URLSearchParams(window.location.search).get('from') || sessionStorage.getItem('chubuFrom') || '';
+      from = String(stored).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+    } catch (e) {}
+    var parts = window.location.pathname.split('/').filter(Boolean);
+    gtag('event', 'affiliate_click', {
+      link_url: href,
+      link_domain: domain,
+      page_slug: parts.length ? parts[parts.length - 1] : 'home',
+      from: from,
+      transport_type: 'beacon'
+    });
+  });
+</script>
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy and analytics | Chubu Trip Notes</title>
+  <meta name="description" content="How Chubu Trip Notes uses Google Analytics and affiliate links: aggregate page views and partner-link clicks, no forms, no accounts.">
+  <link rel="canonical" href="https://chubutripnotes.com/privacy/">
+  <style>
+    :root { color-scheme: light; --bg: #f6f1e8; --ink: #1c1915; --muted: #5c564c; --line: #d9d0c3; --card: #fffdf8; --accent: #8b3a2a; }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    main { max-width: 36rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+    .sub { color: var(--muted); margin: 0 0 1.25rem; }
+    .disclose { font-size: .95rem; border: 1px solid var(--line); background: var(--card); padding: .9rem 1rem; margin-bottom: 1.5rem; }
+    h2 { font-size: 1.05rem; letter-spacing: .04em; text-transform: uppercase; margin: 1.5rem 0 .6rem; }
+    h3 { font-size: 1.02rem; margin: 1.15rem 0 .45rem; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { margin: 0 0 .5rem; }
+    a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .85rem 1rem; color: var(--ink); text-decoration: none; }
+    a.card:hover, a.card:focus { border-color: var(--accent); outline: none; }
+    a.card strong { display: block; color: var(--accent); }
+    .note { font-size: .9rem; color: var(--muted); }
+    p.note { margin: .4rem 0 0.8rem; }
+    footer { margin-top: 2rem; font-size: .85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="topline"><a href="https://chubutripnotes.com/">Chubu Trip Notes</a></p>
+    <h1>Privacy and analytics</h1>
+    <p class="sub">Last updated 1 December 2026. This page is a plain summary, not legal advice.</p>
+    <h2>Analytics</h2>
+    <p>This site uses Google Analytics 4 to count page views and to see which pages and partner links are used. Google Analytics sets first-party cookies in your browser. I see aggregate reports only (for example, page views per guide and the number of clicks on partner links); I do not receive your name, email address or payment details.</p>
+    <p>When you click a partner (affiliate) link, the site sends an <em>affiliate_click</em> event to Google Analytics with the link address, the partner's domain, the page you were on, and, if you arrived from one of our social profiles, a short source label such as <code>tiktok</code> or <code>instagram</code> taken from the <code>?from=</code> part of the address.</p>
+    <p>You can block analytics with your browser's privacy settings or a content blocker, or use Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>. Google's own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a> applies to data Google processes.</p>
+    <h2>Affiliate links</h2>
+    <p>Some links are affiliate links (for example Klook, KKday, GetYourGuide, Viator, Japan Wireless, Sakura Mobile, NINJA WiFi and Japan Bus Tickets). If you book through them I may earn a commission at no extra cost to you. Those sites have their own privacy policies and may use their own cookies after you leave this site. Pages with affiliate links say so near the top. #ad</p>
+    <h2>Forms and accounts</h2>
+    <p>This site has no sign-up, comment or contact forms and does not ask for personal information.</p>
+    <footer>Chubu Trip Notes. Official pages first. Recheck before you book.</footer>
+  </main>
+</body>
+</html>
